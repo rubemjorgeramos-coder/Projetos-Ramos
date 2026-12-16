@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="RAMOS - CALCULATER: calculadora científica, conversor de temperaturas e ferramentas matemáticas.">
+  <title>RAMOS - CALCULATER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="RAMOS Calculater início">
+        <span class="brand-mark">R<span>.</span></span>
+        <span><strong>RAMOS</strong><small>CALCULATER</small></span>
+      </a>
+      <div class="side-label">ESPAÇO DE TRABALHO</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="calculadora"><span>⌗</span> Calculadora científica</button>
+        <button class="nav-item" data-view="temperatura"><span>♨</span> Temperaturas</button>
+        <button class="nav-item" data-view="conversor"><span>⇄</span> Conversor de unidades</button>
+        <button class="nav-item" data-view="porcentagem"><span>%</span> Percentagens</button>
+        <button class="nav-item" data-view="geometria"><span>△</span> Geometria</button>
+        <button class="nav-item" data-view="financeiro"><span>¤</span> Finanças</button>
+        <button class="nav-item" data-view="sobre"><span>◈</span> Tipos de cálculos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Ferramentas disponíveis offline</span>
+        <div class="sidebar-foot">RAMOS - CALCULATER <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">R<span>.</span></span><strong>RAMOS - CALCULATER</strong></div>
+        <div class="breadcrumb">Ferramentas <span>/</span> <strong id="crumb">Calculadora científica</strong></div>
+        <div class="top-actions"><span class="offline-pill"><i></i> Offline-ready</span><button class="theme-button" id="themeToggle" aria-label="Alternar tema">◐</button></div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PRECISÃO EM CADA CÁLCULO</div>
+          <h1>Os teus cálculos.<br><span>Sem limites.</span></h1>
+          <p>Uma coleção inteligente de ferramentas matemáticas, científicas e práticas num só lugar.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="math-symbol sigma">∑</div><div class="math-symbol pi">π</div><div class="math-symbol root">√x</div>
+          <div class="hero-core">R<span>.</span></div>
+          <div class="hero-caption">MATEMÁTICA<br><b>REIMAGINADA</b></div>
+        </div>
+      </section>
+
+      <section class="view active" id="view-calculadora">
+        <div class="section-heading"><div><span class="eyebrow">01 / CÁLCULO</span><h2>Calculadora científica</h2><p>Das operações básicas às funções avançadas.</p></div><span class="section-badge">SCI • PRO</span></div>
+        <div class="calculator-layout">
+          <div class="calculator card">
+            <div class="calc-top"><span><i class="live-dot"></i> CALCULADORA</span><button id="angleMode" class="mode-button">DEG ▾</button></div>
+            <div class="display">
+              <div class="expression" id="expression" aria-live="polite">Pronto para calcular</div>
+              <div class="result" id="result" aria-live="polite">0</div>
+            </div>
+            <div class="keypad">
+              <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">DEL</button><button class="key utility" data-value="(">(</button><button class="key utility" data-value=")">)</button><button class="key operator" data-value="÷">÷</button>
+              <button class="key function" data-value="sin(">sin</button><button class="key function" data-value="cos(">cos</button><button class="key function" data-value="tan(">tan</button><button class="key function" data-value="√(">√</button><button class="key operator" data-value="×">×</button>
+              <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key function" data-value="log(">log</button><button class="key operator" data-value="−">−</button>
+              <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key function" data-value="ln(">ln</button><button class="key operator" data-value="+">+</button>
+              <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key function" data-value="^">xʸ</button><button class="key operator" data-value="%">%</button>
+              <button class="key function" data-value="π">π</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key function" data-value="!">n!</button><button class="key equals" data-action="equals">=</button>
+            </div>
+            <div class="calc-hint">Dica: também podes usar o teclado do teu dispositivo.</div>
+          </div>
+          <aside class="calc-aside">
+            <div class="mini-card card"><div class="mini-icon">⌁</div><div><strong>Funções científicas</strong><p>Trigonometria, logaritmos, raízes e potências.</p></div></div>
+            <div class="mini-card card"><div class="mini-icon">↺</div><div><strong>Histórico recente</strong><p id="historyEmpty">Os teus resultados aparecem aqui.</p><ul id="historyList" class="history-list"></ul></div></div>
+            <div class="tip-card"><span>✦ DICA RAMOS</span><p>Usa <b>DEG/RAD</b> para alternar entre graus e radianos nas funções trigonométricas.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-temperatura">
+        <div class="section-heading"><div><span class="eyebrow">02 / CIÊNCIA</span><h2>Conversor de temperaturas</h2><p>Converte valores entre as principais escalas térmicas.</p></div><span class="section-badge">°C • °F • K</span></div>
+        <div class="tool-card card">
+          <div class="tool-icon temperature-icon">♨</div><h3>Conversão de temperatura</h3><p class="tool-description">Introduz um valor e escolhe a escala de origem e a de destino.</p>
+          <div class="form-grid three">
+            <label>Valor<input id="tempValue" type="number" value="20" step="any" inputmode="decimal"></label>
+            <label>De<select id="tempFrom"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option><option value="K">Kelvin (K)</option></select></label>
+            <label>Para<select id="tempTo"><option value="K">Kelvin (K)</option><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option></select></label>
+          </div>
+          <div class="result-panel"><span>RESULTADO</span><strong id="tempResult">293,15 K</strong><small id="tempFormula">20 °C + 273,15 = 293,15 K</small></div>
+          <div class="quick-values"><span>EXEMPLOS RÁPIDOS</span><button data-temp="0">0 °C</button><button data-temp="20">20 °C</button><button data-temp="37">37 °C</button><button data-temp="100">100 °C</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-conversor">
+        <div class="section-heading"><div><span class="eyebrow">03 / MEDIÇÃO</span><h2>Conversor de unidades</h2><p>Comprimento, massa, área, volume, velocidade e dados digitais.</p></div><span class="section-badge">UNIDADES</span></div>
+        <div class="tool-card card">
+          <div class="tool-icon">⇄</div><h3>Conversor universal</h3>
+          <div class="form-grid">
+            <label>Categoria<select id="unitCategory"><option value="length">Comprimento</option><option value="mass">Massa</option><option value="area">Área</option><option value="volume">Volume</option><option value="speed">Velocidade</option><option value="data">Dados digitais</option><option value="time">Tempo</option></select></label>
+            <label>Valor<input id="unitValue" type="number" value="1" step="any" inputmode="decimal"></label>
+            <label>De<select id="unitFrom"></select></label><label>Para<select id="unitTo"></select></label>
+          </div>
+          <div class="result-panel"><span>RESULTADO</span><strong id="unitResult">—</strong><small id="unitDetail"></small></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-porcentagem">
+        <div class="section-heading"><div><span class="eyebrow">04 / MATEMÁTICA PRÁTICA</span><h2>Calculadora de percentagens</h2><p>Resolve percentagens, descontos e variações de valores.</p></div><span class="section-badge">%</span></div>
+        <div class="tool-card card">
+          <div class="tool-icon">%</div><h3>Escolhe o tipo de cálculo</h3>
+          <label class="wide-label">Operação<select id="percentType"><option value="of">Quanto é X% de um valor?</option><option value="is">X representa quantos % de Y?</option><option value="change">Variação percentual entre dois valores</option><option value="discount">Preço após desconto</option><option value="increase">Preço após aumento</option></select></label>
+          <div class="form-grid" id="percentInputs"></div>
+          <button class="primary-button" id="percentCalculate">Calcular resultado <span>→</span></button>
+          <div class="result-panel"><span>RESULTADO</span><strong id="percentResult">—</strong><small id="percentDetail"></small></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-geometria">
+        <div class="section-heading"><div><span class="eyebrow">05 / GEOMETRIA</span><h2>Geometria inteligente</h2><p>Calcula áreas, perímetros e volumes de formas comuns.</p></div><span class="section-badge">FORMAS 2D / 3D</span></div>
+        <div class="tool-card card">
+          <div class="tool-icon">△</div><h3>Seleciona uma forma</h3>
+          <label class="wide-label">Forma geométrica<select id="shapeType"><option value="circle">Círculo</option><option value="rectangle">Retângulo</option><option value="triangle">Triângulo (base e altura)</option><option value="square">Quadrado</option><option value="sphere">Esfera</option><option value="cube">Cubo</option><option value="cylinder">Cilindro</option></select></label>
+          <div class="form-grid" id="shapeInputs"></div>
+          <button class="primary-button" id="shapeCalculate">Calcular forma <span>→</span></button>
+          <div class="result-panel"><span>RESULTADOS</span><strong id="shapeResult">—</strong><small id="shapeDetail"></small></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-financeiro">
+        <div class="section-heading"><div><span class="eyebrow">06 / FINANÇAS</span><h2>Calculadora financeira</h2><p>Estima juros simples e compostos para planeamento.</p></div><span class="section-badge">FINANÇAS</span></div>
+        <div class="tool-card card">
+          <div class="tool-icon">¤</div><h3>Calculadora de juros</h3>
+          <label class="wide-label">Modelo de juros<select id="interestType"><option value="compound">Juros compostos</option><option value="simple">Juros simples</option></select></label>
+          <div class="form-grid">
+            <label>Capital inicial<input id="capital" type="number" min="0" value="100000" step="any" inputmode="decimal"></label>
+            <label>Taxa anual (%)<input id="rate" type="number" min="0" value="12" step="any" inputmode="decimal"></label>
+            <label>Tempo (anos)<input id="years" type="number" min="0" value="2" step="any" inputmode="decimal"></label>
+          </div>
+          <button class="primary-button" id="interestCalculate">Calcular juros <span>→</span></button>
+          <div class="result-panel"><span>MONTANTE FINAL</span><strong id="interestResult">—</strong><small id="interestDetail"></small></div>
+          <p class="disclaimer">Estimativa matemática. Não inclui impostos, comissões ou condições específicas de instituições financeiras.</p>
+        </div>
+      </section>
+
+      <section class="view" id="view-sobre">
+        <div class="section-heading"><div><span class="eyebrow">07 / EXPLORAR</span><h2>O que podes calcular?</h2><p>Uma visão geral das ferramentas incluídas no RAMOS - CALCULATER.</p></div><span class="section-badge">GUIA</span></div>
+        <div class="features-grid">
+          <article class="feature-card card"><span>⌗</span><h3>Matemática científica</h3><p>Adição, subtração, multiplicação, divisão, percentagem, potências, raízes quadradas, fatoriais, π, logaritmo decimal e natural, seno, cosseno e tangente.</p></article>
+          <article class="feature-card card"><span>♨</span><h3>Temperaturas</h3><p>Celsius, Fahrenheit e Kelvin, com conversão instantânea e exemplos de referência.</p></article>
+          <article class="feature-card card"><span>⇄</span><h3>Unidades</h3><p>Comprimento, massa, área, volume, velocidade, tempo e unidades de armazenamento digital.</p></article>
+          <article class="feature-card card"><span>%</span><h3>Percentagens</h3><p>Percentagem de um valor, proporção percentual, variação, descontos e aumentos de preço.</p></article>
+          <article class="feature-card card"><span>△</span><h3>Geometria</h3><p>Área e perímetro de formas planas, além do volume e área de superfície de sólidos.</p></article>
+          <article class="feature-card card"><span>¤</span><h3>Finanças</h3><p>Estimativas de juros simples e compostos, capital acumulado e juros obtidos.</p></article>
+          <article class="feature-card card"><span>⌁</span><h3>Uso prático</h3><p>Design adaptável a telemóveis e computadores, funcionamento local e histórico da calculadora científica.</p></article>
+          <article class="feature-card card"><span>＋</span><h3>Precisão responsável</h3><p>Resultados arredondados para facilitar a leitura. Para medições científicas críticas, confirma sempre a precisão necessária.</p></article>
+        </div>
+        <div class="contact-card card"><div><span class="eyebrow">CONTACTO</span><h3>RAMOS - CALCULATER</h3><p>Uma ferramenta criada para tornar os cálculos mais simples.</p></div><a href="mailto:rubemjorgeramos@gmail.com">rubemjorgeramos@gmail.com ↗</a></div>
+      </section>
+
+      <footer class="footer"><span>© <span id="year"></span> RAMOS - CALCULATER</span><span>Feito para pensar com precisão <b>✦</b></span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
