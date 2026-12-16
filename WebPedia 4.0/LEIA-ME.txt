@@ -1,0 +1,40 @@
+DICIONÁRIO WEB — tags HTML e estilos CSS
+========================================
+
+Como usar
+---------
+1. Extrai o ZIP.
+2. Abre o ficheiro index.html no navegador (duplo clique).
+   Não precisa de servidor nem de internet.
+
+Estrutura
+---------
+index.html      Página principal
+css/style.css   Aspeto do site (claro e escuro)
+js/data.js      Todas as entradas do dicionário (tags e estilos)
+js/app.js       Pesquisa, filtros, realce de código e pré-visualização
+
+O que o site faz
+----------------
+- Pesquisa por nome (img, margin) ou por ideia (centrar, sombra, negrito).
+- Filtros por HTML / CSS e por categoria.
+- Cada entrada mostra: o que faz, onde usar, como usar, exemplo
+  com código para copiar, resultado ao vivo e valores/atributos úteis.
+- Atalhos: "/" vai para a pesquisa; setas ↑ ↓ percorrem a lista.
+- Funciona em telemóvel e computador, com tema claro e escuro.
+
+Como acrescentar entradas
+-------------------------
+Abre js/data.js, copia uma entrada existente (H(...) para HTML,
+C(...) para CSS) e muda os textos. Guarda e atualiza a página.
+
+Instalar como app e enviar aos colegas
+--------------------------------------
+1. Publica a pasta num alojamento gratuito (ex.: Netlify Drop, Cloudflare Pages
+   ou GitHub Pages). Recebes um link https://...
+2. Envia o link aos colegas. No telemóvel Android (Chrome):
+   menu ⋮ > "Instalar app" (ou o botão "Instalar app" no topo do site).
+   O ícone aparece no ecrã inicial, como qualquer app.
+3. Para atualizar: muda os ficheiros e volta a publicar no mesmo endereço.
+   Os colegas recebem a versão nova sozinhos ao abrir a app com internet.
+4. Se quiseres mesmo um ficheiro .apk: usa o site pwabuilder.com com o teu link.

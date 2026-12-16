@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dicionário Web · Tags HTML e estilos CSS</title>
+  <meta name="description" content="Pesquisa tags HTML e propriedades CSS: o que fazem, onde se usam e como escrever, com exemplos ao vivo.">
+  <script>
+    /* Aplica o tema antes de desenhar a página, para não piscar */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="saltar" href="#detalhe">Saltar para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="./" aria-label="Dicionário Web, início">
+      <span class="simbolo" aria-hidden="true">&lt;/&gt;</span>
+      <span class="titulo-marca">Dicionário Web</span>
+    </a>
+
+    <div class="pesquisa">
+      <label class="so-leitor" for="q">Pesquisar tags e estilos</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Pesquisar: img, margin, centrar, sombra…">
+      <kbd class="atalho" aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="acoes">
+      <button id="instalar" class="botao-tema" type="button" hidden>Instalar app</button>
+      <button id="tema" class="botao-tema" type="button" aria-pressed="false">Tema escuro</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="painel-lista" aria-label="Lista de resultados">
+      <div class="filtros">
+        <div class="abas" role="group" aria-label="Filtrar por linguagem">
+          <button class="aba" type="button" data-tipo="todos" aria-pressed="true">Tudo <span class="n"></span></button>
+          <button class="aba" type="button" data-tipo="html" aria-pressed="false">HTML <span class="n"></span></button>
+          <button class="aba" type="button" data-tipo="css" aria-pressed="false">CSS <span class="n"></span></button>
+        </div>
+        <label class="so-leitor" for="categoria">Categoria</label>
+        <select id="categoria"></select>
+        <p id="contagem" class="contagem" aria-live="polite"></p>
+      </div>
+      <ul id="lista" class="lista-entradas"></ul>
+    </aside>
+
+    <main id="detalhe" class="detalhe" tabindex="-1"></main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+  <noscript><p style="padding:20px">Esta página precisa de JavaScript para pesquisar no dicionário.</p></noscript>
+</body>
+</html>
